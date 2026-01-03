@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <title>UIT - College Bus Service</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="mainpagebus.css">
+</head>
+<body>
+
+<div class="main-container" id="mainPage">
+    <div class="header">
+        <div class="logo-area">
+            <img src="screenshot-1767350765785.png" class="logo-img" alt="Logo">
+            <h3 class="app-title">UIT - Bus Service</h3>
+        </div>
+        <div class="top-icons">
+            <span class="bell-btn" onclick="openNotif()">🔔<div class="notification-dot" id="notifDot"></div></span>
+            <span id="darkModeBtn" onclick="toggleDarkMode()" style="cursor:pointer;">🌙</span>
+            <a href="#" class="profile-n">N</a>
+        </div>
+    </div>
+
+    <div class="subtitle">Unnamalai Institute of Technology<br>College....</div>
+
+    <div class="search-div">
+        <div class="search-container">
+            <span class="search-icon-left">🔍</span>
+            <input type="text" id="searchInput" placeholder="Your location or bus number" onkeyup="findBus()">
+            <span id="clearInput" class="clear-icon" onclick="clearSearch()">✕</span>
+            <button class="search-btn-right" onclick="findBus()">🔍</button>
+        </div>
+        <div id="resultBox" class="result-list"></div>
+    </div>
+
+    <div class="recent-area">
+        <div class="recent-header"><span>Recent searches</span><span style="color:purple; font-size: 13px; cursor: pointer;" onclick="clearRecent()">Clear all</span></div>
+        <div class="circle-container" id="recentList"><small style="color:grey;">No recent search</small></div>
+    </div>
+
+    <div class="photo-row">
+    <div class="photo-box">
+        <img src="https://via.placeholder.com" alt="College Bus 1" class="bus-img">
+        <span>College bus Photos</span>
+    </div>
+
+    <div class="photo-box">
+        <img src="https://via.placeholder.com" alt="College Bus 2" class="bus-img">
+        <span>College bus Photos</span>
+    </div>
+
+    <div class="photo-box">
+        <img src="https://via.placeholder.com" alt="College Bus 3" class="bus-img">
+        <span>College bus Photos</span>
+    </div>
+</div>
+
+    <div style="padding: 0 30px; font-weight: bold; font-size: 15px;">
+        Bus service about us:
+        <div class="line"></div><div class="line"></div>
+    </div>
+
+    <div class="about-section">
+        <p style="font-size:13px; line-height:1.7; text-align:justify; margin:0;">
+            <b>"Efficient and Convenient Transport Facility at UNNAMALAI INSTITUTE OF TECHNOLOGY"</b><br><br>
+            Are you a student or staff member looking for reliable transportation options to ease your daily commute? Look no further! We take pride in offering a comprehensive and efficient transport facility to meet your needs. At UNNAMALAI INSTITUTE OF TECHNOLOGY, we understand the importance of hassle-free transportation, and our dedicated team is committed to ensuring a smooth ride for you.
+        </p>
+    </div>
+</div>
+
+<div class="modal" id="busModal">
+    <div class="modal-header-bar"><span class="back-icon" onclick="closeBus()">&#8592;</span><span style="font-weight: 600;">Bus Details</span><span>⋮</span></div>
+    <div class="modal-body">
+        <div class="number-display" id="dNo">--</div>
+        <div id="dRoute" style="font-weight:bold; font-style:italic; margin-bottom:20px; color: gray;">--</div>
+        
+        <div class="info-card">
+            <div class="label">Bus Driver name :</div><div class="value" id="dDriver">--</div>
+            <div class="label">Driver Phone no :</div><div class="value" id="dPhone" style="color:green; font-weight:800;">--</div>
+            <div class="label" style="color:#d32f2f;">Total Travel Time :</div><div class="value" id="dTotalTime">-- mins</div>
+        </div>
+
+        <div class="timeline-section">
+            <b style="font-size:14px; display:block; margin-bottom:15px; border-bottom: 1px solid #eee; padding-bottom: 10px;">Bus traveling time:</b>
+            <div class="timeline-container" id="timelineList"></div>
+        </div>
+
+        <div class="feedback-box">
+            <b style="font-size:13px;">Report / feedback:</b>
+            <textarea id="reportText" class="fb-input" placeholder="Type here..."></textarea>
+            <div style="font-size:11px; color:gray;">from: Guest User</div>
+            <button class="send-btn" onclick="sendReport()">SEND</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="notifModal">
+    <div class="modal-header-bar"><span class="back-icon" onclick="closeNotif()">&#8592;</span><span style="font-weight:600;">Notifications</span><span></span></div>
+    <div class="modal-body" id="notifContainer"><p style="color:gray;">No reports yet.</p></div>
+</div>
+
+<script src="mainpagebus.js"></script>
+
+</body>
+</html>
